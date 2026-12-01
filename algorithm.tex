@@ -1,0 +1,46 @@
+\begin{algorithm}[t]
+\caption{GaFiS-guided Adaptive Augmentation Search}
+\label{alg:gafis_augmentation_search}
+\small
+\begin{algorithmic}[1]
+\Require Original keys \(D\), target index, fixed cost estimator,
+weight priority order \(\Pi\), round limit \(T\), parent limit \(B\),
+insertion and resource limits
+\Ensure Best evaluated augmentation for each \(\boldsymbol\gamma\in\Gamma\)
+\State Evaluate \(V_0=\varnothing\) and feasible seeds to form \(\mathcal Q_0\).
+Set \(\mathcal X_0\gets\varnothing\) and \(\mathcal Q\gets\mathcal Q_0\).
+\For{\(t=0,\ldots,T-1\)}
+  \State \(\mathcal U_t\gets\mathcal Q_t\setminus\mathcal X_t\),
+  \(\mathcal B_t\gets[\,]\).
+  \State \textbf{break if} \(\mathcal U_t=\varnothing\) or resources are exhausted.
+  \For{each \(\boldsymbol\gamma\) in priority order \(\Pi\)}
+    \State \(V_j\gets\arg\min_{V\in\mathcal U_t}J_{\boldsymbol\gamma}(V)\).
+    \If{\(V_j\notin\mathcal B_t\)}
+      \State Append \(V_j\) to \(\mathcal B_t\).
+      \State \textbf{break if} \(|\mathcal B_t|=B\).
+    \EndIf
+  \EndFor
+  \State \(\mathcal Q_{t+1}\gets\mathcal Q_t\),
+  \(\mathcal X_{t+1}\gets\mathcal X_t\).
+  \For{each \(V_j\in\mathcal B_t\) while resources permit}
+    \For{each proposal recipe while resources permit}
+      \State Generate \(V'\) from \(V_j\) using
+      Table~\ref{tab:gafis_search_moves}.
+      \State \textbf{continue if} generation fails, \(V'\) is infeasible,
+      or its evaluation is cached.
+      \State Construct and evaluate the target index on \(D\cup V'\).
+      \If{evaluation succeeds}
+        \State Add \(V'\), its objective components, and its profile to \(\mathcal Q_{t+1}\).
+      \EndIf
+    \EndFor
+    \If{all recipes for \(V_j\) have been processed}
+      \State \(\mathcal X_{t+1}\gets\mathcal X_{t+1}\cup\{V_j\}\).
+    \EndIf
+  \EndFor
+  \State \(\mathcal Q\gets\mathcal Q_{t+1}\).
+\EndFor
+\State \Return \(V^\star_{\boldsymbol\gamma}=
+\arg\min_{V\in\mathcal Q}J_{\boldsymbol\gamma}(V)\) for each
+\(\boldsymbol\gamma\in\Gamma\).
+\end{algorithmic}
+\end{algorithm}

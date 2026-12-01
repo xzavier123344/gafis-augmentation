@@ -1,0 +1,16 @@
+dataset,path
+books,datasets/books
+covid,datasets/covid
+eth,datasets/eth
+fb,datasets/fb
+genome,datasets/genome
+gnomad,datasets/gnomad
+history,datasets/history
+libio,datasets/libio
+osm,datasets/osm
+planet,datasets/planet
+planetways,datasets/planetways
+rev,datasets/rev
+stack,datasets/stack
+wiki,datasets/wiki
+wise,datasets/wise
